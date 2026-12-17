@@ -1,0 +1,126 @@
+{
+  "name": "csv-lens",
+  "displayName": "CSV Lens \u2014 big CSV files, opened instantly",
+  "description": "Opens large CSV, TSV and PSV files in a fast table view, detects the delimiter and encoding automatically (UTF-8, UTF-16, Windows-1256), and profiles every column. Read-only by design. By Eng. Amer Karim.",
+  "version": "0.1.0",
+  "publisher": "amerkarim",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amerkarim114-hab/csv-lens"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "csv",
+    "tsv",
+    "psv",
+    "table",
+    "viewer",
+    "big files",
+    "encoding",
+    "windows-1256",
+    "delimiter",
+    "profile",
+    "ak"
+  ],
+  "icon": "media/ak-icon.png",
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "csvLens.openPreview",
+        "title": "Open Table Preview",
+        "category": "CSV Lens"
+      },
+      {
+        "command": "csvLens.openPreviewToSide",
+        "title": "Open Table Preview to the Side",
+        "category": "CSV Lens"
+      },
+      {
+        "command": "csvLens.copyProfile",
+        "title": "Copy Column Profile as Markdown",
+        "category": "CSV Lens"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "csvLens.openPreview",
+          "when": "resourceExtname == .csv || resourceExtname == .tsv || resourceExtname == .psv",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "csvLens.openPreviewToSide",
+          "when": "resourceExtname == .csv || resourceExtname == .tsv || resourceExtname == .psv",
+          "group": "navigation@9"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CSV Lens",
+      "properties": {
+        "csvLens.pageSize": {
+          "type": "number",
+          "default": 200,
+          "minimum": 25,
+          "maximum": 5000,
+          "description": "How many rows to load per page in the table view."
+        },
+        "csvLens.maxDistinct": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 100,
+          "description": "Stop counting distinct values per column after this many, to keep profiling fast on huge files."
+        },
+        "csvLens.delimiter": {
+          "type": "string",
+          "enum": [
+            "auto",
+            ",",
+            ";",
+            "\t",
+            "|"
+          ],
+          "default": "auto",
+          "description": "Field delimiter. 'auto' sniffs it from the file."
+        },
+        "csvLens.encoding": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "utf8",
+            "utf16le",
+            "windows-1256",
+            "latin1"
+          ],
+          "default": "auto",
+          "description": "File encoding. 'auto' detects a BOM, then falls back to UTF-8 validity and a Windows-1256 check for Arabic text."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "test:unit": "npm run compile && node --test out/test/unit/*.test.js",
+    "package": "vsce package --no-dependencies",
+    "test:integration": "npm run compile && xvfb-run -a --server-args='-screen 0 1600x900x24' code --no-sandbox --disable-gpu --user-data-dir=/tmp/csvlens-ud --extensions-dir=/tmp/csvlens-ext --extensionDevelopmentPath=$PWD --extensionTestsPath=$PWD/out/test/suite/index.js",
+    "test": "npm run test:unit && npm run test:integration"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.0.0",
+    "typescript": "^5.6.3"
+  }
+}
