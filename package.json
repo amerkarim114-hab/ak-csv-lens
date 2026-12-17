@@ -1,5 +1,5 @@
 {
-  "name": "csv-lens",
+  "name": "ak-csv-lens",
   "displayName": "CSV Lens \u2014 big CSV files, opened instantly",
   "description": "Opens large CSV, TSV and PSV files in a fast table view, detects the delimiter and encoding automatically (UTF-8, UTF-16, Windows-1256), and profiles every column. Read-only by design. By Eng. Amer Karim.",
   "version": "0.1.0",
